@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Escena · El príncipe cruel</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #0d0d12;
+      color: #f4f1ea;
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+    }
+    h1 {
+      font-size: 1.15rem;
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+    video {
+      width: 100%;
+      max-width: 480px;
+      max-height: 80vh;
+      border-radius: 12px;
+      background: #000;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+    }
+  </style>
+</head>
+<body>
+  <h1 id="titulo">Cargando escena…</h1>
+  <video id="reproductor" controls autoplay muted playsinline></video>
+
+  <script>
+    const escenas = {
+        "1": { titulo: "Escena 1 · Enfrentamiento en el río", archivo: "videos-el-principe-cruel/01.mp4" },
+         "2": { titulo: "Escena 2 · El torneo", archivo: "videos-el-principe-cruel/02.mp4" },
+        "3": { titulo: "Escena 3 · La fruta", archivo: "videos-el-principe-cruel/03.mp4" },
+         "4": { titulo: "Escena 4 · El castigo", archivo: "videos-el-principe-cruel/04.mp4" },
+         "5": { titulo: "Escena 5 · La mansión Locke", archivo: "videos-el-principe-cruel/05.mp4" },
+         "6": { titulo: "Escena 6 · La coronación (parte 1)", archivo: "videos-el-principe-cruel/06.mp4" },
+         "7": { titulo: "Escena 7 · La coronación (parte 2)", archivo: "videos-el-principe-cruel/07.mp4" },
+         "8": { titulo: "Escena 8 · Bajo la mesa", archivo: "videos-el-principe-cruel/08.mp4" },
+         "9": { titulo: "Escena 9 · La amenaza", archivo: "videos-el-principe-cruel/09.mp4" },
+         "10": { titulo: "Escena 10 · Juego de cartas", archivo: "videos-el-principe-cruel/10.mp4" },
+         "11": { titulo: "Escena 11 · El enfrentamiento con Madoc", archivo: "videos-el-principe-cruel/11.mp4" },
+         "12": { titulo: "Escena 12 · Mentiras", archivo: "videos-el-principe-cruel/12.mp4" }
+};
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("v") || "1";
+    const escena = escenas[id];
+
+    if (escena) {
+      document.getElementById("titulo").textContent = escena.titulo;
+      const video = document.getElementById("reproductor");
+      video.src = escena.archivo;
+      video.load();
+    } else {
+      document.getElementById("titulo").textContent = "Escena no encontrada";
+    }
+  </script>
+</body>
+</html>
